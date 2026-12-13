@@ -5,87 +5,134 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>首爾聖誕之旅 12/17–12/20</title>
 <meta name="description" content="首爾 4 天 3 夜行程：明洞、弘大化妝室、聖水洞、每晚聖誕樹">
+<!-- muse-seoul-itinerary v2: photos + now/next, rebuilt to match Muse original -->
 <style>
+:root{--bg:#eef1f8;--surface:#fff;--surface2:#e3e9f6;--text:#1b2742;--dim:#5d6d8f;--border:#d3dcee;--accent:#c0392b;--gold:#b97d16;--goldb:#fcd34d;--pine:#2e7d5b;--night:#14213d}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#0f1b2d;color:#eef3fa;line-height:1.55}
-.wrap{max-width:720px;margin:0 auto;padding:16px 14px 48px}
-header{background:linear-gradient(160deg,#1d3a5f,#7a1f2b);border-radius:20px;padding:26px 20px;text-align:center}
-header .tree{font-size:52px}
-h1{margin:6px 0;font-size:28px}
-.sub{opacity:.9;font-size:14px}
-.card{background:#182a44;border:1px solid #2a4568;border-radius:16px;padding:16px;margin-top:14px}
-.card h2{margin:0 0 10px;font-size:19px}
-.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
-.days button{background:#182a44;color:#eef3fa;border:1px solid #2a4568;border-radius:14px;padding:10px 4px;font-size:14px;cursor:pointer}
-.days button.on{background:#e8b64c;color:#231a05;font-weight:700;border-color:#e8b64c}
-.days small{display:block;font-size:11px;opacity:.85}
-.stop{background:#182a44;border:1px solid #2a4568;border-radius:16px;margin-top:12px;overflow:hidden}
-.stop>button.head{width:100%;text-align:left;background:none;border:0;color:inherit;padding:14px 16px;cursor:pointer;font-size:16px}
-.time{color:#e8b64c;font-weight:700;font-size:13px}
-.place{font-size:13px;opacity:.85}
+html,body{overflow-x:clip}
+body{margin:0;font-family:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.serif{font-family:"Noto Serif TC","Songti TC",serif}
+.hero{position:relative;height:256px;overflow:hidden;background:linear-gradient(160deg,#14213d,#7a1f2b)}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(to top,#0c1526,rgba(12,21,38,.35),transparent)}
+.hero .snow{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.9) 1.2px,transparent 1.3px),radial-gradient(rgba(255,255,255,.6) 1px,transparent 1.1px),radial-gradient(rgba(255,255,255,.4) 1.6px,transparent 1.7px);background-size:90px 90px,140px 140px,200px 200px}
+.hero .txt{position:absolute;left:0;right:0;bottom:0;padding:16px;color:#fff;max-width:768px;margin:0 auto}
+.hero .kick{color:var(--goldb);font-weight:700;font-size:14px}
+.hero h1{margin:2px 0;font-size:30px;font-weight:900;line-height:1.25}
+.hero .sub{font-size:14px;opacity:.92}
+.hero .clock{font-size:12px;opacity:.8;margin-top:4px}
+.nextpill{display:inline-block;margin-top:8px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:16px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer}
+.wrap{max-width:768px;margin:0 auto;padding:16px 16px 40px}
+.card{background:var(--surface);border-radius:16px;padding:16px;margin-top:16px;box-shadow:0 1px 2px rgba(20,33,61,.06)}
+.card h2{margin:0 0 8px;font-size:16px}
+.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--surface2);border-radius:999px;padding:4px;margin-top:16px}
+.tabs button{border:0;background:none;border-radius:999px;padding:9px 4px;font-size:14px;font-weight:700;color:var(--dim);cursor:pointer}
+.tabs button.on{background:var(--night);color:#fff;box-shadow:0 1px 3px rgba(20,33,61,.25)}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.days button{background:var(--surface);color:var(--text);border:0;border-radius:16px;padding:10px;text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(20,33,61,.06)}
+.days button b{font-size:16px;font-weight:900;display:block}
+.days button small{font-size:12px;color:var(--dim)}
+.days button.on{background:var(--night);color:#fff}
+.days button.on small{color:var(--goldb)}
+.daytitle{font-size:20px;font-weight:900;margin:18px 0 2px}
+.daysub{font-size:14px;color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px 10px;font-size:12px}
+.stop{background:var(--surface);border-radius:16px;margin-top:12px;box-shadow:0 1px 2px rgba(20,33,61,.06);overflow:hidden}
+.stop.now{outline:2px solid var(--accent)}
+.stop>button.head{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;color:inherit;padding:12px;cursor:pointer}
+.thumb{width:80px;height:80px;border-radius:12px;object-fit:cover;flex:0 0 auto;background:linear-gradient(150deg,#26466e,#7a1f2b)}
+.thumbfb{width:80px;height:80px;border-radius:12px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:34px;background:linear-gradient(150deg,#26466e,#7a1f2b)}
+.meta{flex:1;min-width:0}
+.time{color:var(--accent);font-weight:700;font-size:12px}
+.tag{background:var(--surface2);color:var(--gold);border-radius:6px;padding:2px 6px;font-size:12px;font-weight:700;margin-left:6px}
+.nowtag{color:var(--accent);font-size:12px;font-weight:700;margin-left:6px}
+.stitle{font-size:16px;font-weight:700;line-height:1.35}
+.place{font-size:14px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.taskline{font-size:12px;color:var(--dim)}
+.chev{color:var(--dim);font-size:20px}
 .body{display:none;padding:0 16px 16px}
 .stop.open .body{display:block}
-.label{color:#9fc1ea;font-size:13px;font-weight:700;margin-top:12px}
+.banner{width:100%;height:200px;object-fit:cover;border-radius:12px;display:block;background:linear-gradient(150deg,#26466e,#7a1f2b)}
+.label{font-size:16px;font-weight:700;margin:16px 0 6px}
+.note{background:var(--surface2);border-radius:12px;padding:12px;font-size:14px}
 ul.missions{list-style:none;padding:0;margin:6px 0}
-ul.missions li{margin:6px 0}
-ul.missions label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
-input[type=checkbox]{width:19px;height:19px;flex:0 0 auto;margin-top:2px}
-.done{text-decoration:line-through;opacity:.6}
-.kind{background:#26466e;border-radius:8px;padding:1px 7px;font-size:12px;flex:0 0 auto}
-.kr{background:#101f36;border-radius:12px;padding:10px 12px;margin:8px 0}
-.kr .ko{font-size:19px;font-weight:700}
-.kr .ph{opacity:.8;font-size:13px}
-.kr button,.navbtn,.addbtn{background:#e8b64c;color:#231a05;border:0;border-radius:10px;padding:7px 12px;font-weight:700;cursor:pointer;margin:6px 6px 0 0}
-.kr button.alt{background:#26466e;color:#eef3fa}
-.nav{display:flex;justify-content:space-between;margin-top:14px}
+ul.missions li{padding:7px 0;border-bottom:1px solid var(--border)}
+ul.missions label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:14px}
+input[type=checkbox]{width:22px;height:22px;flex:0 0 auto;accent-color:var(--pine)}
+.done{text-decoration:line-through;color:var(--dim)}
+.kind{background:var(--surface2);color:var(--gold);border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;flex:0 0 auto}
+.kr{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)}
+.play{width:44px;height:44px;border-radius:999px;border:0;background:var(--accent);color:#fff;font-size:16px;flex:0 0 auto;cursor:pointer;box-shadow:0 1px 3px rgba(20,33,61,.25)}
+.kr .ko{font-size:18px;font-weight:700;line-height:1.35}
+.kr .ph{color:var(--dim);font-size:14px}
+.bigbtn{background:none;border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;color:var(--accent);cursor:pointer;margin-top:4px}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+.navbtn{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;color:var(--text)}
 .navbtn:disabled{opacity:.35}
-input[type=text],input[type=number]{width:100%;padding:10px;border-radius:10px;border:1px solid #2a4568;background:#101f36;color:#eef3fa;margin:5px 0;font-size:15px}
-.exp{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #26466e}
-.exp button{background:none;border:0;color:#ff9a9a;cursor:pointer}
-a{color:#9fc1ea;word-break:break-all}
+.budget{background:var(--night);color:#fff;border-radius:16px;padding:20px;margin-top:16px}
+.budget .amt{font-size:36px;font-weight:900;line-height:1.2}
+.bar{height:10px;background:rgba(255,255,255,.2);border-radius:999px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fbbf24;border-radius:999px}
+input[type=text],input[type=number]{width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);background:#fff;color:var(--text);margin:5px 0;font-size:15px}
+.addbtn{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;width:100%;margin-top:6px}
+.exp{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
+.exp button{background:none;border:0;color:var(--accent);cursor:pointer}
+a{color:var(--accent);word-break:break-all}
+.foot{font-size:12px;color:var(--dim);text-align:center;margin-top:22px;line-height:1.7}
+.credits{font-size:11px;color:var(--dim);margin-top:10px;line-height:1.7}
 #big{position:fixed;inset:0;background:#fff;color:#111;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:9;cursor:pointer}
 #big .ko{font-size:44px;font-weight:800;line-height:1.3}
 #big .zh{font-size:20px;margin-top:14px;opacity:.7}
-.foot{font-size:12px;opacity:.65;text-align:center;margin-top:22px}
+@media(min-width:700px){.hero{height:320px}.thumb,.thumbfb{width:112px;height:96px}.banner{height:260px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-<div class="tree">🎄</div>
-<h1>首爾聖誕之旅</h1>
-<div class="sub">2026/12/17（四）– 12/20（日）・4 天 3 夜・2 人<br>
-住忠武路站附近（明洞區）・預算每人 NT$30,000（不含機票住宿）<br>
-12/17 下午高雄 → 金浦機場｜12/20 約 13:00 仁川機場回程</div>
+<header class="hero">
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Myeongdong_Crowd_at_Christmas%2C_Seoul.jpg/1280px-Myeongdong_Crowd_at_Christmas%2C_Seoul.jpg" alt="明洞聖誕燈飾" onerror="this.remove()">
+<div class="shade"></div><div class="snow"></div>
+<div class="txt">
+<div class="kick">首爾聖誕之旅 · 12/17–12/20 · 2 人 · 住忠武路</div>
+<h1 class="serif" id="herotitle">首爾聖誕之旅</h1>
+<div class="sub" id="herosub">明洞、弘大化妝室、聖水洞、每晚一棵聖誕樹 🎄</div>
+<div id="nextwrap"></div>
+<div class="clock" id="seoulclock"></div>
+</div>
 </header>
+<div class="wrap">
+<nav class="tabs" id="tabs">
+<button data-tab="trip" class="on" onclick="setTab('trip')">行程</button>
+<button data-tab="book" onclick="setTab('book')">預約清單</button>
+<button data-tab="money" onclick="setTab('money')">預算</button>
+</nav>
 
-<section class="card"><h2>🗓️ 四天總覽</h2>
-<div>12/17 抵達首爾 → 明洞小吃 → 新世界外牆秀＋樂天燈光花園 🎄</div>
-<div>12/18 弘大化妝室 → 弘大／延南洞 → 光化門聖誕市集＋清溪川 🎄</div>
-<div>12/19 聖水洞逛街＋墨鏡 → 蠶室樂天聖誕市集 19:00 🎄</div>
-<div>12/20 南大門市場 → 仁川機場回台灣 ✈️</div>
-<p style="font-size:13px;opacity:.85">點下方日期切換當天行程；每站點開有交通、必吃／必拍／必買清單和實用韓文。打勾與記帳只存在你自己的瀏覽器。</p>
-</section>
-
+<div id="tab-trip">
 <nav class="days" id="days"></nav>
+<div class="daytitle serif" id="daytitle"></div>
+<div class="daysub" id="daysub"></div>
 <section class="card" id="outfit"></section>
 <main id="stops"></main>
+</div>
 
-<section class="card"><h2>✅ 預約與出發清單</h2><div id="checklist"></div></section>
+<div id="tab-book" hidden>
+<section class="card"><h2 class="serif" style="font-size:20px">預約與出發清單</h2><div id="checklist"></div></section>
+</div>
 
-<section class="card"><h2>💰 簡單記帳（每人預算 NT$30,000）</h2>
-<div id="expenses"></div>
-<div id="exptotal" style="font-weight:700;margin:8px 0"></div>
+<div id="tab-money" hidden>
+<section class="budget"><div style="opacity:.75;font-size:14px">還剩（每人預算 NT$30,000，不含機票住宿）</div>
+<div class="amt serif" id="remain">NT$30,000</div><div id="exptotal" style="font-size:14px"></div>
+<div class="bar"><i id="barfill" style="width:0%"></i></div></section>
+<section class="card"><h2 class="serif">記一筆</h2><div id="expenses"></div>
 <input type="text" id="expname" placeholder="項目（例如：弘大午餐）">
 <input type="number" id="expamt" placeholder="金額 NT$" min="0">
 <button class="addbtn" onclick="addExp()">新增支出</button>
-</section>
-
-<p class="foot">天氣為 2026/12/13 預報快照，出發前請再確認。行程時間為建議安排，航班與預約以實際憑證為準。</p>
+<p style="font-size:12px;color:var(--dim)">打勾與記帳只存在你自己的瀏覽器，不會同步給別人。</p></section>
 </div>
 
+<p class="foot">天氣為 2026/12/13 預報快照，出發前請再確認。行程時間為建議安排，航班與預約以實際憑證為準。</p>
+<div class="credits" id="credits"></div>
+</div>
 <div id="big" onclick="this.style.display='none'"><div><div class="ko" id="bigko"></div><div class="zh" id="bigzh"></div><div class="zh">點一下關閉</div></div></div>
-
 <script>
 const PHRASES={
 airport:[["你好，謝謝","안녕하세요, 감사합니다","安寧哈誰唷，感謝哈米達"],["請問地鐵站在哪裡？","지하철역이 어디예요?","幾哈車驛一 歐底耶唷"],["我要買交通卡","교통카드 주세요","交痛卡都 朱誰唷"]],
@@ -143,45 +190,92 @@ const CHECKS=[
 ["保暖裝備：長版羽絨、圍巾、手套、毛帽、暖暖包","12/17–20 首爾高溫約 2–6°C、低溫到 -5°C，晚上看聖誕樹都在戶外。",""],
 ["網路與交通卡：eSIM、T-money","地鐵公車都刷 T-money；金浦機場落地就能買卡儲值。",""]
 ];
+
+const IMG={
+myeongChristmas:"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Myeongdong_Crowd_at_Christmas%2C_Seoul.jpg/1280px-Myeongdong_Crowd_at_Christmas%2C_Seoul.jpg",
+shinsegae:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Shinsegae_Department_Store_Main_Store_at_night_01.JPG/1280px-Shinsegae_Department_Store_Main_Store_at_night_01.JPG",
+myeongNight:"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Myeong-dong_street_by_night.JPG/960px-Myeong-dong_street_by_night.JPG",
+olive:"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/OliveYoung_store.png/960px-OliveYoung_store.png",
+food:"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Tornado_gamja_%28Seoul_street_food%29_tornado_potato.jpg/1280px-Tornado_gamja_%28Seoul_street_food%29_tornado_potato.jpg",
+hongdae:"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Hongdae_Street.jpg/1280px-Hongdae_Street.jpg",
+yeonnam:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Gyeonguiseon_Forest_Trail_Park_and_Ttaeng-ttaeng_Street_in_Seoul_%28near_Hongdae%2C_1%29.jpg/1280px-Gyeonguiseon_Forest_Trail_Park_and_Ttaeng-ttaeng_Street_in_Seoul_%28near_Hongdae%2C_1%29.jpg",
+gwang:"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Gwanghwamun_20240413.jpg/1280px-Gwanghwamun_20240413.jpg",
+cheong:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Christmas_Festival_at_Cheonggyecheon.jpg/1280px-Christmas_Festival_at_Cheonggyecheon.jpg",
+seongsu:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Seongsu-dong_20220521.jpg/1280px-Seongsu-dong_20220521.jpg",
+lotte:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%ED%83%80%EC%9B%8C_2020.10.jpg/1280px-%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%ED%83%80%EC%9B%8C_2020.10.jpg",
+namdae:"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Namdaemun_shopping_street.jpg/1280px-Namdaemun_shopping_street.jpg",
+icn:"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/ICN_T1_Terminal.jpg/1280px-ICN_T1_Terminal.jpg"};
+const STOPIMG=[["","myeongNight","food","myeongChristmas","olive"],["hongdae","hongdae","hongdae","","yeonnam","gwang","cheong"],["seongsu","seongsu","seongsu","","seongsu","seongsu","lotte","lotte","lotte"],["namdae","icn","icn"]];
+const CAT={airport:"交通",hotel:"住宿",food:"美食",shop:"購物",christmas:"聖誕",makeup:"化妝室",cafe:"咖啡",move:"交通",glasses:"購物",market:"市場"};
 let day=0;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
 let checks=store.get("seoul-checks",{}), exps=store.get("seoul-exps",[]);
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function speak(ko){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(ko);u.lang="ko-KR";u.rate=.85;speechSynthesis.speak(u)}catch(e){alert("這個瀏覽器不支援朗讀")}}
 function big(ko,zh){document.getElementById("bigko").textContent=ko;document.getElementById("bigzh").textContent=zh;document.getElementById("big").style.display="flex"}
+function setTab(t){["trip","book","money"].forEach(x=>document.getElementById("tab-"+x).hidden=x!==t);document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));window.scrollTo({top:0,behavior:"smooth"})}
+/* now / next by Asia/Seoul time */
+function seoulNow(){const n=new Date();return new Date(n.getTime()+(9*60+n.getTimezoneOffset())*60000)}
+function stopTimes(){const out=[];DAYS.forEach((d,di)=>{const[mo,da]=d.date.split("/").map(Number);d.stops.forEach((s,si)=>{const m=s[0].match(/(\d+):(\d+)/);const start=new Date(2026,mo-1,da,+m[1],+m[2]);const m2=s[0].match(/[–-](\d+):(\d+)/);const end=m2?new Date(2026,mo-1,da,+m2[1],+m2[2]):new Date(start.getTime()+3600000);out.push({di,si,start,end,s,d})})});return out}
+function nowNext(){const now=seoulNow(),all=stopTimes();let cur=null,next=null;
+ for(const x of all){if(now>=x.start&&now<x.end)cur=x;if(now<x.start&&!next)next=x}
+ if(!cur&&next&&now>all[0].start){const prev=[...all].reverse().find(x=>now>=x.start&&x.di===next.di);if(prev)cur=prev}
+ return{now,cur,next,all}}
+function renderHero(){const{now,cur,next,all}=nowNext();
+ document.getElementById("seoulclock").textContent="首爾時間 "+String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0")+" · 12/17–12/20 白天約 2–6°C、晚上 -1 到 -5°C，圍巾每天戴";
+ const t=document.getElementById("herotitle"),sub=document.getElementById("herosub"),nw=document.getElementById("nextwrap");
+ if(now<all[0].start){const diff=all[0].start-now,days=Math.floor(diff/86400000),hrs=Math.floor(diff%86400000/3600000);
+  t.textContent=days>0?`還有 ${days} 天出發`:`還有 ${hrs} 小時出發`;
+  sub.textContent="第一天：抵達首爾 → 明洞小吃 → 新世界外牆秀＋樂天燈光花園 🎄";
+  nw.innerHTML=`<button class="nextpill" onclick="jump(${next.di},${next.si})">第一站 ${next.s[0].split(/[–-]/)[0]} ${esc(next.s[1])} →</button>`}
+ else if(cur||next){t.style.fontSize="24px";t.textContent=cur?"現在："+cur.s[1]:"旅程進行中";
+  sub.textContent=cur?cur.s[2]:"";
+  nw.innerHTML=next?`<button class="nextpill" onclick="jump(${next.di},${next.si})">下一站 ${next.s[0].split(/[–-]/)[0]} ${esc(next.s[1])} →</button>`:""}
+ else{t.textContent="旅程完成 🎄";sub.textContent="首爾聖誕之旅結束，希望玩得開心！";nw.innerHTML=""}}
+function jump(di,si){setTab("trip");day=di;renderDays();goStop(si)}
 function renderDays(){
- document.getElementById("days").innerHTML=DAYS.map((d,i)=>`<button class="${i===day?'on':''}" onclick="setDay(${i})">${d.date}<small>${d.week}</small></button>`).join("");
+ document.getElementById("days").innerHTML=DAYS.map((d,i)=>`<button class="${i===day?'on':''}" onclick="setDay(${i})"><b class="serif">${d.date}</b><small>${d.week} · ${esc(d.theme.split("＋")[0])}</small></button>`).join("");
  const d=DAYS[day];
- document.getElementById("outfit").innerHTML=`<h2>${d.date} ${d.week}・${esc(d.theme)}</h2><div>${esc(d.outfit)}</div>`;
+ document.getElementById("daytitle").textContent=`${d.date}（${d.week}）${d.theme}`;
+ document.getElementById("daysub").textContent=d.outfit.split("。")[0]+"。";
+ document.getElementById("outfit").innerHTML=`<h2 class="serif">🧣 ${d.date} 穿搭提醒</h2><div style="font-size:14px;color:var(--dim)">${esc(d.outfit)}</div><div class="chips"><span class="chip">長版羽絨</span><span class="chip">圍巾</span><span class="chip">手套</span><span class="chip">毛帽</span><span class="chip">暖暖包</span></div>`;
  document.getElementById("stops").innerHTML=d.stops.map((s,i)=>stopHtml(s,i)).join("");
 }
+function thumbHtml(di,i,s){const k=STOPIMG[di][i];const emoji=(s[1].match(/^\S+/)||["📍"])[0];
+ if(k&&IMG[k])return `<img class="thumb" loading="lazy" src="${IMG[k]}" alt="${esc(s[1])}" onerror="this.outerHTML='<div class=thumbfb>${emoji}</div>'">`;
+ return `<div class="thumbfb">${emoji}</div>`}
 function stopHtml(s,i){
- const id=`d${day}s${i}`;
+ const id=`d${day}s${i}`;const{cur}=nowNext();const isNow=cur&&cur.di===day&&cur.si===i;
+ const done=s[6].filter((m,j)=>checks[`${id}m${j}`]).length;
  const missions=s[6].map((m,j)=>{const k=`${id}m${j}`;return `<li><label><input type="checkbox" ${checks[k]?"checked":""} onchange="toggle('${k}',this)"><span class="kind">${m[0]}</span><span class="${checks[k]?'done':''}">${esc(m[1])}</span></label></li>`}).join("");
- const krs=PHRASES[s[5]].map(p=>`<div class="kr"><div>${esc(p[0])}</div><div class="ko">${esc(p[1])}</div><div class="ph">諧音：${esc(p[2])}</div><button onclick="speak('${p[1]}')">🔊 朗讀</button><button class="alt" onclick="big('${p[1]}','${p[0]}')">🔎 大字給店員看</button></div>`).join("");
- const total=DAYS[day].stops.length;
- return `<article class="stop" id="${id}"><button class="head" onclick="document.getElementById('${id}').classList.toggle('open')"><div class="time">${s[0]}</div><div>${esc(s[1])}</div><div class="place">📍 ${esc(s[2])}（點開看詳情）</div></button>
- <div class="body"><div class="label">介紹</div><div>${esc(s[4])}</div>
- <div class="label">交通</div><div>🚇 ${esc(s[3])}</div>
- <div class="label">任務清單</div><ul class="missions">${missions}</ul>
- <div class="label">實用韓文</div>${krs}
+ const krs=PHRASES[s[5]].map(p=>`<div class="kr"><button class="play" aria-label="朗讀" onclick="speak('${p[1]}')">▶</button><div><div class="ko">${esc(p[1])}</div><div class="ph">${esc(p[2])} · ${esc(p[0])}</div><button class="bigbtn" onclick="big('${p[1]}','${p[0]}')">🔎 大字給店員看</button></div></div>`).join("");
+ const total=DAYS[day].stops.length;const k=STOPIMG[day][i];
+ const banner=k&&IMG[k]?`<img class="banner" loading="lazy" src="${IMG[k]}" alt="${esc(s[1])}" onerror="this.remove()">`:"";
+ return `<article class="stop${isNow?" now":""}" id="${id}"><button class="head" onclick="document.getElementById('${id}').classList.toggle('open')">${thumbHtml(day,i,s)}<span class="meta"><span class="time">${s[0]}</span><span class="tag">${CAT[s[5]]||""}</span>${isNow?'<span class="nowtag">● 現在在這裡</span>':""}<div class="stitle serif">${esc(s[1])}</div><div class="place">📍 ${esc(s[2])}</div><div class="taskline">任務 ${done}/${s[6].length} · 點開看必吃/必拍/必買</div></span><span class="chev">›</span></button>
+ <div class="body">${banner}<div class="label serif">介紹</div><div style="font-size:15px">${esc(s[4])}</div>
+ <div class="label serif">🚇 交通</div><div class="note">${esc(s[3])}</div>
+ <div class="label serif">🎯 到了就這樣玩</div><ul class="missions">${missions}</ul>
+ <div class="label serif">🇰🇷 這站實用韓文</div><div style="font-size:12px;color:var(--dim)">點 ▶ 聽發音跟著唸，或直接把韓文給店員看</div>${krs}
  <div class="nav"><button class="navbtn" ${i===0?"disabled":""} onclick="goStop(${i-1})">← 上一站</button><button class="navbtn" ${i===total-1?"disabled":""} onclick="goStop(${i+1})">下一站 →</button></div>
  </div></article>`;
 }
 function setDay(i){day=i;renderDays();window.scrollTo({top:0,behavior:"smooth"})}
 function goStop(i){document.querySelectorAll(".stop").forEach(e=>e.classList.remove("open"));const el=document.getElementById(`d${day}s${i}`);if(el)el.classList.add("open");window.scrollTo({top:0,behavior:"smooth"})}
-function toggle(k,el){checks[k]=el.checked;store.set("seoul-checks",checks);el.parentElement.querySelector("span:last-child").classList.toggle("done",el.checked)}
+function toggle(k,el){checks[k]=el.checked;store.set("seoul-checks",checks);const sp=el.parentElement.querySelector("span:last-child");if(sp)sp.classList.toggle("done",el.checked)}
 function renderChecks(){
- document.getElementById("checklist").innerHTML=CHECKS.map((c,i)=>{const k="book"+i;return `<div style="margin:10px 0"><label style="display:flex;gap:8px"><input type="checkbox" ${checks[k]?"checked":""} onchange="toggle('${k}',this)"><span class="${checks[k]?'done':''}"><b>${esc(c[0])}</b><br><small>${esc(c[1])}</small>${c[2]?`<br><a href="${c[2]}" target="_blank" rel="noopener">${c[2]}</a>`:""}</span></label></div>`}).join("");
+ document.getElementById("checklist").innerHTML=CHECKS.map((c,i)=>{const k="book"+i;return `<div style="padding:10px 0;border-bottom:1px solid var(--border)"><label style="display:flex;gap:8px"><input type="checkbox" ${checks[k]?"checked":""} onchange="toggle('${k}',this)"><span class="${checks[k]?'done':''}"><b>${esc(c[0])}</b><br><small style="color:var(--dim)">${esc(c[1])}</small>${c[2]?`<br><a href="${c[2]}" target="_blank" rel="noopener">${c[2]}</a>`:""}</span></label></div>`}).join("");
 }
 function renderExps(){
  const total=exps.reduce((a,e)=>a+e.amt,0);
- document.getElementById("expenses").innerHTML=exps.length?exps.map((e,i)=>`<div class="exp"><span>${esc(e.name)}</span><span>NT$${e.amt.toLocaleString()} <button onclick="delExp(${i})">刪除</button></span></div>`).join(""):"<div>還沒有支出紀錄</div>";
- document.getElementById("exptotal").textContent=`已花 NT$${total.toLocaleString()}／預算 NT$30,000，剩 NT$${(30000-total).toLocaleString()}`;
+ document.getElementById("expenses").innerHTML=exps.length?exps.map((e,i)=>`<div class="exp"><span>${esc(e.name)}</span><span><b>NT$${e.amt.toLocaleString()}</b> <button onclick="delExp(${i})">✕</button></span></div>`).join(""):"<div style='font-size:14px;color:var(--dim)'>還沒有支出紀錄</div>";
+ document.getElementById("remain").textContent="NT$"+(30000-total).toLocaleString();
+ document.getElementById("exptotal").textContent=`已花 NT$${total.toLocaleString()}／總預算 NT$30,000（${Math.round(total/300)}%）`;
+ document.getElementById("barfill").style.width=Math.min(100,total/300)+"%";
 }
 function addExp(){const n=document.getElementById("expname").value.trim(),a=+document.getElementById("expamt").value;if(!n||!(a>0))return alert("請填項目和金額");exps.push({name:n,amt:a});store.set("seoul-exps",exps);document.getElementById("expname").value="";document.getElementById("expamt").value="";renderExps()}
 function delExp(i){exps.splice(i,1);store.set("seoul-exps",exps);renderExps()}
-renderDays();renderChecks();renderExps();
+document.getElementById("credits").innerHTML=`照片來源（Wikimedia Commons）：明洞聖誕 Ken Eckert CC BY-SA 4.0、新世界夜景 Public domain、明洞夜街 Adbar CC BY-SA 3.0、Olive Young Pkccccj CC BY-SA 4.0、街頭小吃 tragrpx Pixabay、弘大 Minseong Kim CC BY-SA 4.0、延南 Christian Bolz CC BY-SA 4.0、光化門 *Youngjin CC BY-SA 4.0、清溪川 Christian Bolz CC BY-SA 4.0、聖水 CHO woohyuck CC BY-SA 4.0、樂天世界塔 Hyeonyoung Lee 21 CC BY-SA 4.0、南大門 Sgroey CC BY-SA 4.0、仁川機場 AirportTerminalGuy CC BY 4.0。詳見 <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">commons.wikimedia.org</a> 各檔案頁。`;
+renderHero();renderDays();renderChecks();renderExps();setInterval(renderHero,60000);
 </script>
 </body>
 </html>
