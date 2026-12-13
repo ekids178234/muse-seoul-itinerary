@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>首爾聖誕之旅 12/17–12/20</title>
+<meta name="description" content="首爾 4 天 3 夜行程：明洞、弘大化妝室、聖水洞、每晚聖誕樹">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#0f1b2d;color:#eef3fa;line-height:1.55}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 48px}
+header{background:linear-gradient(160deg,#1d3a5f,#7a1f2b);border-radius:20px;padding:26px 20px;text-align:center}
+header .tree{font-size:52px}
+h1{margin:6px 0;font-size:28px}
+.sub{opacity:.9;font-size:14px}
+.card{background:#182a44;border:1px solid #2a4568;border-radius:16px;padding:16px;margin-top:14px}
+.card h2{margin:0 0 10px;font-size:19px}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.days button{background:#182a44;color:#eef3fa;border:1px solid #2a4568;border-radius:14px;padding:10px 4px;font-size:14px;cursor:pointer}
+.days button.on{background:#e8b64c;color:#231a05;font-weight:700;border-color:#e8b64c}
+.days small{display:block;font-size:11px;opacity:.85}
+.stop{background:#182a44;border:1px solid #2a4568;border-radius:16px;margin-top:12px;overflow:hidden}
+.stop>button.head{width:100%;text-align:left;background:none;border:0;color:inherit;padding:14px 16px;cursor:pointer;font-size:16px}
+.time{color:#e8b64c;font-weight:700;font-size:13px}
+.place{font-size:13px;opacity:.85}
+.body{display:none;padding:0 16px 16px}
+.stop.open .body{display:block}
+.label{color:#9fc1ea;font-size:13px;font-weight:700;margin-top:12px}
+ul.missions{list-style:none;padding:0;margin:6px 0}
+ul.missions li{margin:6px 0}
+ul.missions label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+input[type=checkbox]{width:19px;height:19px;flex:0 0 auto;margin-top:2px}
+.done{text-decoration:line-through;opacity:.6}
+.kind{background:#26466e;border-radius:8px;padding:1px 7px;font-size:12px;flex:0 0 auto}
+.kr{background:#101f36;border-radius:12px;padding:10px 12px;margin:8px 0}
+.kr .ko{font-size:19px;font-weight:700}
+.kr .ph{opacity:.8;font-size:13px}
+.kr button,.navbtn,.addbtn{background:#e8b64c;color:#231a05;border:0;border-radius:10px;padding:7px 12px;font-weight:700;cursor:pointer;margin:6px 6px 0 0}
+.kr button.alt{background:#26466e;color:#eef3fa}
+.nav{display:flex;justify-content:space-between;margin-top:14px}
+.navbtn:disabled{opacity:.35}
+input[type=text],input[type=number]{width:100%;padding:10px;border-radius:10px;border:1px solid #2a4568;background:#101f36;color:#eef3fa;margin:5px 0;font-size:15px}
+.exp{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #26466e}
+.exp button{background:none;border:0;color:#ff9a9a;cursor:pointer}
+a{color:#9fc1ea;word-break:break-all}
+#big{position:fixed;inset:0;background:#fff;color:#111;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:9;cursor:pointer}
+#big .ko{font-size:44px;font-weight:800;line-height:1.3}
+#big .zh{font-size:20px;margin-top:14px;opacity:.7}
+.foot{font-size:12px;opacity:.65;text-align:center;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="tree">🎄</div>
+<h1>首爾聖誕之旅</h1>
+<div class="sub">2026/12/17（四）– 12/20（日）・4 天 3 夜・2 人<br>
+住忠武路站附近（明洞區）・預算每人 NT$30,000（不含機票住宿）<br>
+12/17 下午高雄 → 金浦機場｜12/20 約 13:00 仁川機場回程</div>
+</header>
+
+<section class="card"><h2>🗓️ 四天總覽</h2>
+<div>12/17 抵達首爾 → 明洞小吃 → 新世界外牆秀＋樂天燈光花園 🎄</div>
+<div>12/18 弘大化妝室 → 弘大／延南洞 → 光化門聖誕市集＋清溪川 🎄</div>
+<div>12/19 聖水洞逛街＋墨鏡 → 蠶室樂天聖誕市集 19:00 🎄</div>
+<div>12/20 南大門市場 → 仁川機場回台灣 ✈️</div>
+<p style="font-size:13px;opacity:.85">點下方日期切換當天行程；每站點開有交通、必吃／必拍／必買清單和實用韓文。打勾與記帳只存在你自己的瀏覽器。</p>
+</section>
+
+<nav class="days" id="days"></nav>
+<section class="card" id="outfit"></section>
+<main id="stops"></main>
+
+<section class="card"><h2>✅ 預約與出發清單</h2><div id="checklist"></div></section>
+
+<section class="card"><h2>💰 簡單記帳（每人預算 NT$30,000）</h2>
+<div id="expenses"></div>
+<div id="exptotal" style="font-weight:700;margin:8px 0"></div>
+<input type="text" id="expname" placeholder="項目（例如：弘大午餐）">
+<input type="number" id="expamt" placeholder="金額 NT$" min="0">
+<button class="addbtn" onclick="addExp()">新增支出</button>
+</section>
+
+<p class="foot">天氣為 2026/12/13 預報快照，出發前請再確認。行程時間為建議安排，航班與預約以實際憑證為準。</p>
+</div>
+
+<div id="big" onclick="this.style.display='none'"><div><div class="ko" id="bigko"></div><div class="zh" id="bigzh"></div><div class="zh">點一下關閉</div></div></div>
+
+<script>
+const PHRASES={
+airport:[["你好，謝謝","안녕하세요, 감사합니다","安寧哈誰唷，感謝哈米達"],["請問地鐵站在哪裡？","지하철역이 어디예요?","幾哈車驛一 歐底耶唷"],["我要買交通卡","교통카드 주세요","交痛卡都 朱誰唷"]],
+hotel:[["我要辦理入住","체크인 하려고 해요","切克因 哈遼勾 海唷"],["可以寄放行李嗎？","짐 맡길 수 있어요?","金 媽給蘇 一搜唷"],["請幫我叫計程車","택시 불러 주세요","太克西 不樂 朱誰唷"]],
+food:[["請給我菜單","메뉴판 주세요","美紐盤 朱誰唷"],["不要太辣，謝謝","너무 맵지 않게 해 주세요","諾木 梅吉 安給 海朱誰唷"],["買單，謝謝","계산해 주세요","給山海 朱誰唷"],["這個很好吃！","이거 정말 맛있어요!","一勾 真媽 馬一搜唷"]],
+shop:[["多少錢？","얼마예요?","歐媽耶唷"],["可以退稅嗎？","택스 리펀 돼요?","太克斯 里番 對唷"],["有其他顏色嗎？","다른 색상 있어요?","他輪 色桑 一搜唷"],["我要這個","이걸로 주세요","一勾樓 朱誰唷"]],
+christmas:[["聖誕樹在哪裡？","크리스마스 트리가 어디예요?","科里斯馬斯 特里嘎 歐底耶唷"],["可以幫我們拍照嗎？","사진 찍어 주실 수 있어요?","沙金 吉勾 朱西蘇 一搜唷"],["好漂亮！","너무 예뻐요!","諾木 耶波唷"]],
+makeup:[["我有預約","예약했어요","耶亞給搜唷"],["我想畫這種妝容","이런 메이크업 하고 싶어요","一輪 美克歐 哈勾 西波唷"],["用的產品是什麼？","어떤 제품 쓰셨어요?","歐吞 製品 斯肖搜唷"]],
+cafe:[["一杯熱拿鐵，謝謝","따뜻한 라떼 한 잔 주세요","他他漢 拿鐵 韓詹 朱誰唷"],["可以在這裡喝","여기서 마실게요","優給搜 馬西給唷"],["洗手間在哪裡？","화장실이 어디예요?","花醬西里 歐底耶唷"]],
+move:[["這班車到忠武路嗎？","이거 충무로 가요?","一勾 衝木樓 嘎唷"],["下一站是哪裡？","다음 역은 어디예요?","他恩 驛恩 歐底耶唷"],["不好意思，請讓一下","실례합니다","西列哈米達"]],
+glasses:[["可以試戴嗎？","써 봐도 돼요?","搜 巴都 對唷"],["有比較小的尺寸嗎？","더 작은 사이즈 있어요?","偷 加根 撒一斯 一搜唷"],["可以調整鏡架嗎？","피팅 해 주세요","批聽 海朱誰唷"]],
+market:[["請給我這個，謝謝","이거 주세요","一勾 朱誰唷"],["可以刷卡嗎？","카드 돼요?","卡都 對唷"],["請給我袋子","봉투 주세요","崩土 朱誰唷"]]
+};
+// [time,title,place,transport,note,phraseSet,[[kind,text],...]]
+const DAYS=[
+{date:"12/17",week:"週四",theme:"抵達＋明洞聖誕夜",outfit:"🧣 穿搭：預報高溫約 5°C、低溫約 -4°C。長版羽絨＋圍巾＋手套，晚上看燈都在戶外，毛帽也戴上。",stops:[
+["14:00–17:30","✈️ 小港機場出發 → 金浦機場","高雄小港機場 KHH → 首爾金浦機場 GMP","航班約 2.5 小時，韓國比台灣快 1 小時，抵達先抓約 17:30","落地後先買／儲值 T-money，等等搭機場鐵路進市區。","airport",[["必做","護照、登機證、eSIM 或漫遊先準備好"],["必做","下機後在金浦機場買 T-money 並儲值"],["必拍","在金浦機場拍一張抵達首爾的紀念照"]]],
+["18:30–19:30","🏨 進市區放行李（忠武路住宿）","忠武路站附近住宿（明洞區）","金浦機場搭 AREX 普通車到首爾站（約 22 分），轉 4 號線到忠武路站；全程約 46 分","放好行李、換上最保暖的外套，今晚直接走路去明洞看聖誕燈。","hotel",[["必做","Check-in 後把護照和貴重物品收好"],["必做","確認住宿到忠武路站、乙支路3街站的步行路線"]]],
+["19:30–20:30","🍢 明洞街頭小吃晚餐","明洞步行街","從忠武路步行約 10 分鐘到明洞商圈","第一晚不用排餐廳，邊逛邊吃最有首爾感；太冷就躲進店裡吃熱湯麵或粥。","food",[["必吃","糖餅或鯛魚燒，熱熱的邊走邊吃"],["必吃","辣炒年糕＋魚板湯，暖胃首選"],["必吃","烤起司龍蝦或雞肉串挑一樣嚐鮮（明洞小吃偏貴）"],["必拍","明洞主街霓虹＋人潮拍一張夜景"]]],
+["20:30–21:30","🎄 聖誕樹 1：新世界外牆秀＋樂天燈光花園","新世界百貨總店外牆 → 樂天百貨總店","明洞步行圈內，兩個點走路約 5 分鐘","新世界聖誕影像每天 17:00–24:00 循環播放；樂天總店有 15 公尺聖誕樹和約 100 公尺光之路，點燈到 23:00。","christmas",[["必拍","站在馬路對面拍新世界整面外牆的聖誕影像"],["必拍","樂天 15 公尺聖誕樹前合照"],["必做","完整看完一輪 3 分 40 秒的聖誕影片再走"]]],
+["21:30–22:15","🛍️ Olive Young 明洞補貨（可選）","Olive Young 明洞旗艦店一帶","明洞步行圈內，逛完走回住宿","第一晚先買面膜、護唇膏等急用小物，大採買留到後面幾天比價。","shop",[["必買","保濕面膜和護手霜（首爾零下，皮膚超乾）"],["必買","暖暖包先備一包，後面幾天晚上用"]]]
+]},
+{date:"12/18",week:"週五",theme:"弘大化妝室＋光化門聖誕市集",outfit:"🧣 穿搭：預報高溫約 2°C、低溫約 -5°C，全程最冷的一天。圍巾、手套、毛帽、暖暖包全上；化妝室素顏到場，記得帶參考照片。",stops:[
+["09:30–10:00","🚇 出發去弘大","忠武路 → 弘大入口站","忠武路站搭 3 號線一站到乙支路3街，轉 2 號線直達弘大入口；約 25–30 分","化妝室預約 10:00 的話，09:30 出門剛好，不用趕。","move",[["必做","出門前確認化妝室預約憑證和地址截圖"]]],
+["10:00–11:30","💄 韓國化妝室：韓式妝髮體驗","弘大入口站附近化妝工作室（需事先預約）","弘大入口站 9 號出口一帶，多數工作室步行 5 分鐘內","100% 預約制，出發前就要訂好。化完妝直接在弘大拍照逛街，美一整天。","makeup",[["必做","素顏到場，帶想畫的妝容參考照片給化妝師看"],["必拍","化完妝在工作室燈光下拍一張完成照"],["必買","問化妝師用的底妝和唇彩色號，喜歡就去 Olive Young 買同款"]]],
+["11:30–13:00","🛍️ 弘大逛街：美妝、服飾、人生四格","弘大步行街、AK Plaza 一帶","弘大入口站 9 號出口出來就是主街","妝髮正美，先拍人生四格再逛街；平價服飾和美妝店集中在主街兩側。","shop",[["必拍","拍一組人生四格，把韓式妝容留下來"],["必買","逛一間韓系服飾店，試穿冬裝外套"],["必拍","弘大主街和街頭表演合照"]]],
+["13:00–14:15","🍖 弘大午餐：烤肉或熱湯鍋","弘大商圈餐廳","弘大步行圈內","零下天氣吃熱的最幸福：韓式烤肉、部隊鍋、馬鈴薯排骨湯都適合兩個人分食。","food",[["必吃","點一份熱湯鍋或烤肉套餐，兩人分食剛好"],["必吃","小菜吃到飽，泡菜和醃蘿蔔別客氣"]]],
+["14:30–16:00","☕ 延南洞咖啡廳放空","延南洞（弘大旁）","從弘大主街步行約 10 分鐘到延南洞小巷","延南洞是弘大旁邊的文青區，小巷裡全是咖啡廳和選物店，適合下午慢慢晃。","cafe",[["必吃","點一杯熱拿鐵＋招牌甜點"],["必拍","延南洞小巷和店門口拍文青照"],["必買","逛一間文創選物店挑小禮物"]]],
+["16:30–17:15","🚇 移動到光化門","弘大入口 → 光化門廣場","2 號線弘大入口到市廳站，步行往光化門廣場約 10 分鐘；或搭公車到光化門站","The Hyundai Seoul 聖誕村 12/18 休館，今晚改去光化門聖誕市集＋清溪川燈節。","move",[["必做","圍巾手套戴好，今晚全戶外"]]],
+["17:30–20:30","🎄 聖誕樹 2：光化門聖誕市集＋清溪川燈節","光化門廣場 → 清溪川（清溪廣場）","市廳站或光化門站步行可達；回程搭地鐵回忠武路約 15 分鐘","光化門聖誕市集 12/11–1/10，週五營業到 22:30，免費入場不用預約；清溪川燈節每晚 18:00–23:00。","christmas",[["必拍","光化門廣場聖誕樹和燈光秀合照"],["必吃","市集熱飲和小吃，邊逛邊吃"],["必買","挑一個手作聖誕小物"],["必拍","清溪川燈籠倒影拍一張夜景"]]]
+]},
+{date:"12/19",week:"週六",theme:"聖水洞＋樂天聖誕市集",outfit:"🧣 穿搭：預報高溫約 2°C、低溫約 -5°C。白天逛街好走的鞋＋圍巾手套；晚上市集在戶外草坪，暖暖包貼好、毛帽戴齊。",stops:[
+["10:00–10:30","🚇 出發去聖水洞","忠武路 → 聖水站","步行到乙支路3街站搭 2 號線直達聖水站，約 20 分，不用轉車","週六聖水人多，10 點出門先吃早午餐避開中午人潮。","move",[["必做","T-money 餘額確認，今晚還要搭去蠶室"]]],
+["10:30–11:30","☕ Cafe Onion 聖水早午餐","Cafe Onion 聖水店（聖水站 2 號出口）","聖水站 2 號出口步行約 2 分鐘","舊工廠改建的紅磚咖啡廳，招牌是雪山造型的 Pandoro 麵包。週末可能排隊，太長就外帶。","cafe",[["必吃","Pandoro 雪花麵包＋熱拿鐵"],["必拍","紅磚廠房外觀和挑高室內拍照"]]],
+["11:30–13:30","🛍️ 聖水洞逛街：鍊武場街旗艦店＋快閃店","鍊武場街（Yeonmujang-gil）一帶","聖水站 3、4 號出口往鍊武場街方向步行","Olive Young N 聖水、Tamburins、Dior 聖水都在這一帶；12 月還有節日快閃，看到排隊短的就進去。","shop",[["必拍","Dior 聖水或 Tamburins 旗艦店外觀打卡"],["必買","Olive Young N 聖水逛限定商品（可即時退稅）"],["必做","挑一間快閃店進去逛，聖水快閃換很快"]]],
+["13:30–14:45","🍲 聖水午餐：馬鈴薯排骨湯＋鹽麵包","聖水站周邊","聖水站 4 號出口步行約 5 分鐘","排骨湯 24 小時營業，熱湯配白飯超暖；自然島鹽麵包一袋 4 個 ₩12,000。","food",[["必吃","馬鈴薯排骨湯，湯頭濃郁配泡菜"],["必吃","自然島鹽麵包買一袋邊逛邊吃"]]],
+["14:45–16:00","🕶️ 墨鏡專區：Blue Elephant / Double Lovers / Gentle Monster","聖水鍊武場路一帶","三家都在鍊武場路步行圈：Blue Elephant（纛島站 5 號出口約 440 公尺）、Double Lovers（主街上）、Gentle Monster HAUS NOWHERE（纛島路 433 號）","預算先看 Blue Elephant（₩49,900 起）和 Double Lovers（₩49,900–89,900），Gentle Monster（約 ₩250,000–350,000）看設計和店面。","glasses",[["必買","三家都試戴一輪，拍照比較再決定"],["必拍","HAUS NOWHERE 巨型臘腸狗和未來感店面拍照"],["必做","結帳出示護照退稅"]]],
+["16:00–16:30","☕ 聖水咖啡休息＋整理戰利品","聖水洞咖啡街、首爾林方向小巷","鍊武場街往首爾林方向步行","找間咖啡廳坐下休息、整理戰利品，16:30 左右出發去蠶室剛好。","cafe",[["必吃","熱飲＋甜點，補充體力等晚上市集"],["必買","把想買的香氛／美妝一次買齊，記得問退稅"]]],
+["16:45–17:30","🚇 移動到蠶室（COEX 順路備案）","聖水站 → 蠶室站","2 號線聖水站直達蠶室站，約 25 分；中途三成站就是 COEX 星空圖書館","備案：若樂天市集沒預約到或太冷，可在三成站下車改去 COEX 星空圖書館看聖誕樹（室內、免費）。","move",[["必做","確認樂天市集預約憑證在手機裡"],["必拍","（備案）COEX 星空圖書館金色聖誕樹"]]],
+["17:30–19:00","🍽️ 樂天世界購物中心暖身＋早晚餐","Lotte World Mall（蠶室）","蠶室站 10 號出口步行約 5 分鐘到市集草坪廣場","市集 19:00 場次前先在購物中心裡吃點熱的、上洗手間，戶外市集只有零下溫度。","food",[["必吃","美食街先吃七分飽，留肚子給市集小吃"],["必做","暖暖包貼好、手套帽子戴齊再出戶外"]]],
+["19:00–21:30","🎄 聖誕樹 3：樂天城鎮聖誕市集","蠶室樂天世界塔 World Park 草坪廣場","2、8 號線蠶室站 10 號出口步行約 285 公尺；回程 2 號線到乙支路3街再步行／轉 3 號線回忠武路","11/19–1/3 每日 11:30–22:00，分時段入場。免費一般入場券需先預約（樂天百貨 App／LOTTE ON／NAVER，台灣旅客也可用 Klook），Fast Pass ₩15,000 附兩張 ₩5,000 折價券。燈光秀 18:00–21:00 每整點一次。","christmas",[["必拍","大型聖誕樹＋雙層旋轉木馬合照"],["必拍","19 世紀英倫風街道和鐘樓拍照"],["必吃","熱紅酒或熱巧克力，捧著逛市集"],["必買","挑一個聖誕裝飾或音樂盒當紀念品"],["必做","整點看一場 Christmas Time 燈光秀"]]]
+]},
+{date:"12/20",week:"週日",theme:"南大門＋回台灣",outfit:"🧣 穿搭：預報高溫約 3°C、低溫約 -4°C。圍巾手套照穿，機場室內會熱，羽絨裡面穿薄一點方便脫。",stops:[
+["08:30–09:30","🍜 南大門市場早餐＋最後採買","南大門市場（會賢站）","忠武路站搭 4 號線到會賢站，約 5 分鐘；或步行約 15 分鐘","最後一天早上輕鬆逛：吃熱呼呼的刀削麵或粥，買海苔、零食伴手禮。09:30 前回到住宿拿行李。","market",[["必吃","刀削麵或人參雞粥當早餐"],["必買","海苔、零食等伴手禮一次買齊"]]],
+["09:45–11:00","🚇 出發去仁川機場","忠武路 → 首爾站 → 仁川機場","4 號線忠武路到首爾站，轉 AREX 直達車到仁川 T1 約 43 分（₩13,000）；普通車約 60 分（₩4,750）。行李多也可搭 6001 機場巴士（₩17,000）","13:00 班機，抓 11:00 前抵達機場。先確認航廈是 T1 還是 T2（T2 車程多約 8 分）。","move",[["必做","退房前檢查護照、充電器、戰利品"],["必做","T-money 餘額可在機場便利商店花掉"]]],
+["13:00–","✈️ 仁川機場 → 回台灣","仁川國際機場 ICN","13:00 起飛（以實際航班為準）","免稅店最後巡一圈，記得預留登機時間。","airport",[["必買","免稅店補買沒買到的美妝"],["必拍","機場拍一張首爾聖誕之旅收尾照"]]]
+]}
+];
+const CHECKS=[
+["電子入境卡（12/15–12/17 填寫）","出發前 3 天內（含抵達日，韓國時間）在官方網站填寫，免費；出現收費畫面就是仿冒站。", "https://www.e-arrivalcard.go.kr"],
+["預約弘大化妝室（12/18 上午 10:00 左右）","100% 預約制。參考：by B. makeup 女士妝髮 ₩140,000／75 分、lediU ₩155,000／60–90 分、ROA.MAKEUP 妝髮 ₩175,000。","https://creatrip.com/zh-HK/spot/14385"],
+["預約樂天聖誕市集 12/19 19:00 場次","免費一般入場券（樂天百貨 App／LOTTE ON／NAVER，台灣旅客可用 Klook）或 Fast Pass ₩15,000 附兩張 ₩5,000 折價券。","https://www.trvlogue.com/zh-Hant/jamsil-lottetown-christmas-market"],
+["（可選）The Hyundai Seoul 聖誕村：12/18 休館，別白跑","H Village 12/18 休館；海外旅客 Klook 預約 12/17 11:00（韓國時間）開放，或當天帶護照到服務台登記候位。","https://supertaste.tvbs.com.tw/asia/362833"],
+["確認回程航班航廈（仁川 T1 / T2）","AREX 直達車到 T1 約 43 分、T2 約 51 分。",""],
+["保暖裝備：長版羽絨、圍巾、手套、毛帽、暖暖包","12/17–20 首爾高溫約 2–6°C、低溫到 -5°C，晚上看聖誕樹都在戶外。",""],
+["網路與交通卡：eSIM、T-money","地鐵公車都刷 T-money；金浦機場落地就能買卡儲值。",""]
+];
+let day=0;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+let checks=store.get("seoul-checks",{}), exps=store.get("seoul-exps",[]);
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function speak(ko){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(ko);u.lang="ko-KR";u.rate=.85;speechSynthesis.speak(u)}catch(e){alert("這個瀏覽器不支援朗讀")}}
+function big(ko,zh){document.getElementById("bigko").textContent=ko;document.getElementById("bigzh").textContent=zh;document.getElementById("big").style.display="flex"}
+function renderDays(){
+ document.getElementById("days").innerHTML=DAYS.map((d,i)=>`<button class="${i===day?'on':''}" onclick="setDay(${i})">${d.date}<small>${d.week}</small></button>`).join("");
+ const d=DAYS[day];
+ document.getElementById("outfit").innerHTML=`<h2>${d.date} ${d.week}・${esc(d.theme)}</h2><div>${esc(d.outfit)}</div>`;
+ document.getElementById("stops").innerHTML=d.stops.map((s,i)=>stopHtml(s,i)).join("");
+}
+function stopHtml(s,i){
+ const id=`d${day}s${i}`;
+ const missions=s[6].map((m,j)=>{const k=`${id}m${j}`;return `<li><label><input type="checkbox" ${checks[k]?"checked":""} onchange="toggle('${k}',this)"><span class="kind">${m[0]}</span><span class="${checks[k]?'done':''}">${esc(m[1])}</span></label></li>`}).join("");
+ const krs=PHRASES[s[5]].map(p=>`<div class="kr"><div>${esc(p[0])}</div><div class="ko">${esc(p[1])}</div><div class="ph">諧音：${esc(p[2])}</div><button onclick="speak('${p[1]}')">🔊 朗讀</button><button class="alt" onclick="big('${p[1]}','${p[0]}')">🔎 大字給店員看</button></div>`).join("");
+ const total=DAYS[day].stops.length;
+ return `<article class="stop" id="${id}"><button class="head" onclick="document.getElementById('${id}').classList.toggle('open')"><div class="time">${s[0]}</div><div>${esc(s[1])}</div><div class="place">📍 ${esc(s[2])}（點開看詳情）</div></button>
+ <div class="body"><div class="label">介紹</div><div>${esc(s[4])}</div>
+ <div class="label">交通</div><div>🚇 ${esc(s[3])}</div>
+ <div class="label">任務清單</div><ul class="missions">${missions}</ul>
+ <div class="label">實用韓文</div>${krs}
+ <div class="nav"><button class="navbtn" ${i===0?"disabled":""} onclick="goStop(${i-1})">← 上一站</button><button class="navbtn" ${i===total-1?"disabled":""} onclick="goStop(${i+1})">下一站 →</button></div>
+ </div></article>`;
+}
+function setDay(i){day=i;renderDays();window.scrollTo({top:0,behavior:"smooth"})}
+function goStop(i){document.querySelectorAll(".stop").forEach(e=>e.classList.remove("open"));const el=document.getElementById(`d${day}s${i}`);if(el)el.classList.add("open");window.scrollTo({top:0,behavior:"smooth"})}
+function toggle(k,el){checks[k]=el.checked;store.set("seoul-checks",checks);el.parentElement.querySelector("span:last-child").classList.toggle("done",el.checked)}
+function renderChecks(){
+ document.getElementById("checklist").innerHTML=CHECKS.map((c,i)=>{const k="book"+i;return `<div style="margin:10px 0"><label style="display:flex;gap:8px"><input type="checkbox" ${checks[k]?"checked":""} onchange="toggle('${k}',this)"><span class="${checks[k]?'done':''}"><b>${esc(c[0])}</b><br><small>${esc(c[1])}</small>${c[2]?`<br><a href="${c[2]}" target="_blank" rel="noopener">${c[2]}</a>`:""}</span></label></div>`}).join("");
+}
+function renderExps(){
+ const total=exps.reduce((a,e)=>a+e.amt,0);
+ document.getElementById("expenses").innerHTML=exps.length?exps.map((e,i)=>`<div class="exp"><span>${esc(e.name)}</span><span>NT$${e.amt.toLocaleString()} <button onclick="delExp(${i})">刪除</button></span></div>`).join(""):"<div>還沒有支出紀錄</div>";
+ document.getElementById("exptotal").textContent=`已花 NT$${total.toLocaleString()}／預算 NT$30,000，剩 NT$${(30000-total).toLocaleString()}`;
+}
+function addExp(){const n=document.getElementById("expname").value.trim(),a=+document.getElementById("expamt").value;if(!n||!(a>0))return alert("請填項目和金額");exps.push({name:n,amt:a});store.set("seoul-exps",exps);document.getElementById("expname").value="";document.getElementById("expamt").value="";renderExps()}
+function delExp(i){exps.splice(i,1);store.set("seoul-exps",exps);renderExps()}
+renderDays();renderChecks();renderExps();
+</script>
+</body>
+</html>
